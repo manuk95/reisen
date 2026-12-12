@@ -10,7 +10,7 @@ permissions:
 concurrency:
   group: pages
   # Let an active production deployment finish before a later push starts.
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
