@@ -26,6 +26,7 @@ locations:
   - label: "Sanatorium Metallurgist"
     coordinates: { lat: 42.3253125, lon: 42.59367187 }
     googleMapsUrl: "https://maps.app.goo.gl/QTp2rPX1b9E3ajxq9"
+    page: "sehenswuerdigkeiten:tskaltubo-sanatorien"
   - label: "Imeretian Esquisse · Abendessen"
     coordinates: { lat: 42.326754, lon: 42.601438 }
     googleMapsUrl: "https://maps.app.goo.gl/VSvGYdNSMySDPZ51A"
@@ -115,7 +116,7 @@ images:
     caption: "Ausserdem stand dieses lange, goldbraune Gebäck mit heller Füllung auf unserem Tisch. Daneben wurde eine helle Sauce serviert."
     ownPhoto: true
     edit: "Als WebP komprimiert, auf maximal 1440 Pixel Kantenlänge verkleinert; Metadaten entfernt."
-updated: 2026-10-07
+updated: 2026-12-12
 ---
 
 ## Das haben wir erlebt
@@ -152,7 +153,7 @@ Wir unterhielten uns auch mit der Frau, die uns durch die Degustation begleitete
 
 ### Sanatorium Metallurgist – Prunkvoller und weniger zerstört
 
-Wir folgten ihrem Tipp und besuchten das [Sanatorium Metallurgist](https://maps.app.goo.gl/QTp2rPX1b9E3ajxq9). Es war deutlich prunkvoller und etwas weniger zerstört als Sakartvelo, aber ebenso eindrucksvoll.
+Wir folgten ihrem Tipp und besuchten das [Sanatorium Metallurgist](/reisen/georgien/sehenswuerdigkeiten/tskaltubo-sanatorien/). Es war deutlich prunkvoller und etwas weniger zerstört als Sakartvelo, aber ebenso eindrucksvoll.
 
 Hier waren mehr Touristen unterwegs, was den Besuch für uns etwas entspannter machte. Am Eingang standen zwei Personen, die Eintritt verlangten und uns den richtigen Weg zeigten. Wir vermuteten, dass die beiden obdachlos waren und gar keine Berechtigung hatten, Eintritt zu verlangen. Sie nannten **5 Lari pro Person**. Wir hatten insgesamt aber nur noch **3 Lari in bar** dabei. Auch das war für sie in Ordnung.
 

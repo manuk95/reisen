@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
+import { diarySections, diaryPageIndex, diaryItemUrl } from '../src/lib/diary-links.mjs';
 
 const diaryFiles = fs.readdirSync('src/content/tagebuch').filter((file) => file.endsWith('.md')).sort();
 
@@ -54,6 +55,11 @@ test('filled diary entries link mentioned destinations to canonical pages', () =
     'tag-03.md': ['orte/tbilisi', 'sehenswuerdigkeiten/friedensbruecke-rike-park', 'sehenswuerdigkeiten/altstadt-metekhi', 'sehenswuerdigkeiten/narikala', 'sehenswuerdigkeiten/schwefelbaeder', 'genuss/adscharisches-chatschapuri', 'restaurants/barbarestan', 'hotels/silver-39-corner', 'genuss/tkemali'],
     'tag-04.md': ['hotels/silver-39-corner', 'orte/tbilisi', 'sehenswuerdigkeiten/chronicles-of-georgia', 'sehenswuerdigkeiten/dschwari-kloster', 'orte/mtskheta', 'sehenswuerdigkeiten/ananuri-schinwali', 'sehenswuerdigkeiten/gudauri-kreuzpass', 'hotels/baza-kazbegi', 'genuss/jonjoli'],
     'tag-05.md': ['sehenswuerdigkeiten/gergeti', 'orte/stepantsminda', 'sehenswuerdigkeiten/heerstrasse', 'sehenswuerdigkeiten/dariali-gveleti', 'sehenswuerdigkeiten/sno-festung', 'sehenswuerdigkeiten/pansheti-mineralpool'],
+    'tag-06.md': ['hotels/baza-kazbegi', 'hotels/1740-boutique', 'sehenswuerdigkeiten/trusso-tal', 'orte/stepantsminda', 'wissen/suedossetien'],
+    'tag-07.md': ['hotels/baza-kazbegi', 'orte/stepantsminda', 'orte/gori', 'sehenswuerdigkeiten/gudauri-kreuzpass', 'sehenswuerdigkeiten/uplisziche', 'sehenswuerdigkeiten/stalin-museum', 'sehenswuerdigkeiten/tskaltubo'],
+    'tag-08.md': ['sehenswuerdigkeiten/tskaltubo', 'sehenswuerdigkeiten/prometheus', 'sehenswuerdigkeiten/sanatorium-sakartvelo', 'sehenswuerdigkeiten/tskaltubo-sanatorien', 'genuss/qvevri-wein'],
+    'tag-09.md': ['orte/batumi', 'sehenswuerdigkeiten/batumi-boulevard-miracle-park', 'hotels/paragraph', 'genuss/tkemali', 'wissen/batumi-bauboom'],
+    'tag-12.md': ['hotels/paragraph', 'sehenswuerdigkeiten/musicians-miniature-park', 'wissen/schwarzes-meer'],
   };
 
   for (const [file, routes] of Object.entries(expectedLinks)) {
@@ -63,19 +69,50 @@ test('filled diary entries link mentioned destinations to canonical pages', () =
 });
 
 test('new diary links include the deployment base and resolve to existing content routes', () => {
-  const sectionCollections = { orte: 'orte', sehenswuerdigkeiten: 'sehenswuerdigkeiten', hotels: 'unterkuenfte', restaurants: 'restaurants', genuss: 'genuss' };
+  const sectionCollections = Object.fromEntries(Object.entries(diarySections).map(([collection, section]) => [section, collection]));
 
-  for (const file of diaryFiles.slice(0, 5)) {
+  for (const file of diaryFiles) {
     const content = fs.readFileSync(`src/content/tagebuch/${file}`, 'utf8');
+    if (content.includes('_Dieser Tagebucheintrag wartet auf unsere Erlebnisse._')) continue;
     const internalLinks = [...content.matchAll(/\]\((\/[^)]+)\)/g)].map((match) => match[1]);
     assert.ok(internalLinks.length > 0, `${file}: expected canonical links`);
 
     for (const link of internalLinks) {
-      assert.match(link, /^\/reisen\/georgien\/(orte|sehenswuerdigkeiten|hotels|restaurants|genuss)\/[a-z0-9-]+\/$/, `${file}: invalid canonical route ${link}`);
+      assert.match(link, /^\/reisen\/georgien\/(orte|sehenswuerdigkeiten|hotels|restaurants|genuss|wissen|praktisches)\/[a-z0-9-]+\/$/, `${file}: invalid canonical route ${link}`);
       const [, section, slug] = link.match(/^\/reisen\/georgien\/([^/]+)\/([^/]+)\/$/);
-      assert.ok(fs.existsSync(`src/content/${sectionCollections[section]}/${slug}.md`), `${file}: missing target for ${link}`);
+      assert.ok(['md', 'mdx'].some((extension) => fs.existsSync(`src/content/${sectionCollections[section]}/${slug}.${extension}`)), `${file}: missing target for ${link}`);
     }
   }
+});
+
+test('every structured diary reference has the same canonical target in its story', () => {
+  for (const file of diaryFiles) {
+    const content = fs.readFileSync(`src/content/tagebuch/${file}`, 'utf8');
+    const [, frontmatter, story] = content.split(/^---\s*$/m);
+    const mapCount = [...frontmatter.matchAll(/^\s+- label:/gm)].length;
+    assert.equal([...frontmatter.matchAll(/^\s+googleMapsUrl:/gm)].length, mapCount, `${file}: preserve every map link`);
+    for (const [, collection, slug] of frontmatter.matchAll(/^\s+page: "([a-z-]+):([a-z0-9-]+)"$/gm)) {
+      const url = `/reisen/georgien/${diarySections[collection]}/${slug}/`;
+      assert.ok(story.includes(`](${url})`), `${file}: structured reference and story disagree for ${url}`);
+    }
+  }
+});
+
+test('diary reference resolution respects the trip, editorial slug, collection and base path', () => {
+  const index = diaryPageIndex({
+    unterkuenfte: [{ id: 'different-file-name', data: { trip: 'georgien-2026', slug: 'paragraph' } }],
+    orte: [{ trip: 'georgien-2026', slug: 'tbilisi' }, { trip: 'andere-reise', slug: 'tbilisi' }],
+  });
+  const trip = { slug: 'georgien-2026', routeSlug: 'georgien' };
+  assert.equal(diaryItemUrl(undefined, trip, index), undefined);
+  assert.equal(diaryItemUrl('unterkuenfte:paragraph', trip, index), '/reisen/georgien/hotels/paragraph/');
+  assert.equal(diaryItemUrl('orte:tbilisi', trip, index, '/vorschau/'), '/vorschau/georgien/orte/tbilisi/');
+  assert.equal(diaryItemUrl('orte:tbilisi', { slug: 'andere-reise', routeSlug: 'zweite-reise' }, index), '/reisen/zweite-reise/orte/tbilisi/');
+  for (const reference of ['orte:fehlt', 'hotels:paragraph', 'orte:../tbilisi', 'orte:tbilisi:extra']) {
+    assert.throws(() => diaryItemUrl(reference, trip, index), /Tagebuch/);
+  }
+  assert.throws(() => diaryItemUrl('unterkuenfte:paragraph', { slug: 'andere-reise', routeSlug: 'zweite-reise' }, index), /Tagebuch/);
+  assert.throws(() => diaryPageIndex({ orte: [{ trip: 'a', slug: 'b' }, { trip: 'a', slug: 'b' }] }), /Doppeltes/);
 });
 
 test('diary location references cover matching day 5 guide pages without replacing map links', () => {

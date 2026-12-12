@@ -119,7 +119,7 @@ images:
     caption: "Hauswein, etwas Süsses und Netflix – unser gemütlicher Tagesabschluss."
     ownPhoto: true
     edit: "Als WebP komprimiert, auf maximal 1440 Pixel verkleinert; EXIF-Metadaten entfernt."
-updated: 2026-10-05
+updated: 2026-12-12
 ---
 
 ## Das haben wir erlebt
@@ -174,7 +174,7 @@ Wie gross der technische Beitrag der Fluchwörter tatsächlich war, lässt sich 
 
 ### Gegen 17:00 Uhr – Zurück ins warme Hotelzimmer
 
-Um ungefähr **17:00 Uhr** kehrten wir ins Hotel zurück. Nach dem Ausflug bei diesem Wetter kam uns das warme Zimmer gerade recht.
+Um ungefähr **17:00 Uhr** kehrten wir ins [Hotel](/reisen/georgien/hotels/baza-kazbegi/) zurück. Nach dem Ausflug bei diesem Wetter kam uns das warme Zimmer gerade recht.
 
 Zum Abendessen gingen wir ins **Restaurant unseres Hotels**. Dort kauften wir eine **1-Liter-Flasche selbstgemachten Wein vom Hotel**, die wir anschliessend mit aufs Zimmer nahmen.
 

@@ -17,6 +17,7 @@ locations:
   - label: "Kartlis Deda · Mutter Georgiens"
     coordinates: { lat: 41.688111, lon: 44.804697 }
     googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=41.688111,44.804697"
+    page: "sehenswuerdigkeiten:narikala"
   - label: "Nationaler Botanischer Garten Georgiens"
     coordinates: { lat: 41.685780, lon: 44.804450 }
     googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=41.685780,44.804450"
@@ -107,7 +108,7 @@ images:
     alt: "Aussenansicht des Restaurants Barbarestan bei Nacht mit beleuchtetem Eingangsbereich und altem Wagen vor dem Gebäude"
     caption: "Zum Schluss noch ein Blick auf das Barbarestan von aussen."
     ownPhoto: true
-updated: 2026-10-05
+updated: 2026-12-12
 ---
 
 ## Das haben wir erlebt
@@ -126,7 +127,7 @@ Mit der Gondel fuhren wir über den Mtkvari und die Dächer der [Altstadt](/reis
 
 ### Mutter Georgiens und Aussichtscafé
 
-Anschliessend besuchten wir die Statue **Kartlis Deda – Mutter Georgiens**. Danach fanden wir ein Café mit einer grossartigen Aussichtsterrasse. Bei einem Glas Wein schauten wir nochmals in Ruhe über die Stadt.
+Anschliessend besuchten wir die Statue [**Kartlis Deda – Mutter Georgiens**](/reisen/georgien/sehenswuerdigkeiten/narikala/). Danach fanden wir ein Café mit einer grossartigen Aussichtsterrasse. Bei einem Glas Wein schauten wir nochmals in Ruhe über die Stadt.
 
 ### 12:50–14:15 Uhr – Nationaler Botanischer Garten
 

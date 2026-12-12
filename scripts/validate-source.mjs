@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { normalizeRegion } from '../src/lib/regions.mjs';
+import { diarySections, diaryPageIndex, diaryItemUrl } from '../src/lib/diary-links.mjs';
 
 const contentFiles = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
   const full = path.join(dir, entry.name);
@@ -50,6 +51,24 @@ for (const root of roots) {
     if (!trip || !trips.has(trip)) failures.push(`${file}: unbekannte oder fehlende Reise ${trip || '–'}`);
     if (root === 'reisetage' && /^##\s+Tagesablauf\s*$/mi.test(content) && (hasLegacySchedule(content, 'fixed') || hasLegacySchedule(content, 'recommended'))) {
       failures.push(`${file}: Tagesablauf darf nicht zugleich in fixed/recommended gepflegt werden`);
+    }
+  }
+}
+
+const diaryTargets = diaryPageIndex(Object.fromEntries(Object.keys(diarySections).map((collection) => [
+  collection, contentFiles(`src/content/${collection}`).map((file) => {
+    const content = fs.readFileSync(file, 'utf8');
+    return { slug: field(content, 'slug'), trip: field(content, 'trip') };
+  }),
+])));
+for (const file of contentFiles('src/content/tagebuch')) {
+  const content = fs.readFileSync(file, 'utf8');
+  const trip = field(content, 'trip');
+  for (const match of frontmatter(content).matchAll(/^\s+page:\s*["']?([^"'\n]+?)["']?\s*$/gm)) {
+    try {
+      diaryItemUrl(match[1], { slug: trip, routeSlug: trips.get(trip) }, diaryTargets);
+    } catch (error) {
+      failures.push(`${file}: ${error.message}`);
     }
   }
 }

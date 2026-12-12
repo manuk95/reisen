@@ -21,12 +21,15 @@ locations:
   - label: "Abano-Mineralsee"
     coordinates: { lat: 42.58818, lon: 44.42189 }
     googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=42.58818,44.42189"
+    page: "sehenswuerdigkeiten:trusso-tal"
   - label: "Ketrisi · unterwegs im Tal"
     coordinates: { lat: 42.59774, lon: 44.39943 }
     googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=42.59774,44.39943"
+    page: "sehenswuerdigkeiten:trusso-tal"
   - label: "Festung Zakagori"
     coordinates: { lat: 42.61192, lon: 44.3737 }
     googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=42.61192,44.3737"
+    page: "sehenswuerdigkeiten:trusso-tal"
   - label: "Café beim Kloster in Abano"
     coordinates: { lat: 42.60476, lon: 44.38831 }
     googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=42.60476,44.38831"
@@ -114,7 +117,7 @@ images:
     caption: "Stepantsminda bei Nacht: Unter den tiefen Wolken leuchteten die Häuser im Tal. Der letzte Blick auf den Ort nach unserem langen Tag."
     ownPhoto: true
     edit: "Als WebP komprimiert, auf maximal 1440 Pixel Kantenlänge verkleinert; EXIF-Metadaten entfernt."
-updated: 2026-10-05
+updated: 2026-12-12
 ---
 
 ## Das haben wir erlebt
@@ -131,7 +134,7 @@ Der Weg war so schmal, steinig und holprig, dass er eher wie ein Wanderweg als w
 
 Wir waren begeistert von dieser ungewöhnlichen Anfahrt. Die Stationen im Tal und die Rückfahrt erzählen unsere Fotos oben – vom Aussichtsstopp bis zur letzten Bergüberquerung.
 
-Bei der Festung Zakagori befanden wir uns im Grenzgebiet zu Russland und [Südossetien](/reisen/georgien/wissen/suedossetien/). Ein Schild wies auf den Grenzbereich hin. Unser Guide erzählte uns etwas über Südossetien und die Geschichte, die zur heutigen Situation geführt hatte. Das fanden wir sehr spannend – besonders hier vor Ort, wo dieses Thema plötzlich ganz nah war.
+Bei der [Festung Zakagori](/reisen/georgien/sehenswuerdigkeiten/trusso-tal/) befanden wir uns im Grenzgebiet zu Russland und [Südossetien](/reisen/georgien/wissen/suedossetien/). Ein Schild wies auf den Grenzbereich hin. Unser Guide erzählte uns etwas über Südossetien und die Geschichte, die zur heutigen Situation geführt hatte. Das fanden wir sehr spannend – besonders hier vor Ort, wo dieses Thema plötzlich ganz nah war.
 
 ### Gegen 16:40 Uhr – Zurück im Hotel
 

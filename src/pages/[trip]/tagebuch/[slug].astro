@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import ItemGallery from '../../../components/ItemGallery.astro';
 import { getCollection, render } from 'astro:content';
+import { diarySections, diaryPageIndex, diaryItemUrl } from '../../../lib/diary-links.mjs';
 
 export async function getStaticPaths() {
   const [entries, trips] = await Promise.all([getCollection('tagebuch'), getCollection('reisen')]);
@@ -21,12 +22,11 @@ const index = entries.findIndex((item) => item.id === entry.id);
 const previousEntry = entries[index - 1];
 const nextEntry = entries[index + 1];
 const day = (await getCollection('reisetage')).find((item) => item.data.trip === entry.data.trip && item.data.day === entry.data.day);
-const sectionNames: Record<string, string> = { unterkuenfte: 'hotels' };
-const itemUrl = (reference?: string) => {
-  if (!reference) return undefined;
-  const [collection, slug] = reference.split(':');
-  return `${routeRoot}${sectionNames[collection] ?? collection}/${slug}/`;
-};
+const collections = await Promise.all(Object.keys(diarySections).map(async (collection) =>
+  [collection, await getCollection(collection as keyof typeof diarySections)]
+));
+const pageIndex = diaryPageIndex(Object.fromEntries(collections));
+const itemUrl = (reference?: string) => diaryItemUrl(reference, trip.data, pageIndex, base);
 const points = entry.data.locations.map((location: any) => ({ ...location, itemUrl: itemUrl(location.page) }));
 const { Content } = await render(entry);
 ---

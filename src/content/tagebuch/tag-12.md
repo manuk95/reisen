@@ -100,7 +100,7 @@ images:
     caption: "Bei unserer nächtlichen Runde klapperten wir ziemlich alle Musiker ab."
     ownPhoto: true
     edit: "Als WebP komprimiert, auf maximal 1600 Pixel Kantenlänge verkleinert; Metadaten entfernt."
-updated: 2026-10-10
+updated: 2026-12-12
 ---
 ## Das haben wir erlebt
 
@@ -114,7 +114,7 @@ Unser Spaziergang führte uns durch den Wald bis zum [Musikerpark](/reisen/georg
 
 Um **12:00 Uhr** stand für eine von uns eine Gesichtsbehandlung im Spa an. Von da an verbrachten wir den Nachmittag am Pool und blieben bis ungefähr **18:00 Uhr** dort.
 
-Für uns war es der bisher **wärmste Tag der Reise**. Zum ersten Mal gingen wir auch im Meer baden – bis dahin war es unser erster und einziger Badetag im Schwarzen Meer. Eine von uns ging allerdings nicht richtig ins Meer hinein.
+Für uns war es der bisher **wärmste Tag der Reise**. Zum ersten Mal gingen wir auch im Meer baden – bis dahin war es unser erster und einziger Badetag im [Schwarzen Meer](/reisen/georgien/wissen/schwarzes-meer/). Eine von uns ging allerdings nicht richtig ins Meer hinein.
 
 ### Mit dem Seabob ins Meer und danach in den Pool
 

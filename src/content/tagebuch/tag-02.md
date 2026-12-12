@@ -9,6 +9,7 @@ locations:
   - label: "Tbilisi Funicular · Talstation"
     coordinates: { lat: 41.695338, lon: 44.791851 }
     googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=41.695338,44.791851"
+    page: "sehenswuerdigkeiten:mtatsminda"
   - label: "Mtatsminda Park"
     coordinates: { lat: 41.694332, lon: 44.783232 }
     googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=41.694332,44.783232"
@@ -79,7 +80,7 @@ images:
     alt: "Die beleuchtete Friedensbrücke in Tiflis bei Nacht"
     caption: "Die beleuchtete Friedensbrücke auf dem Rückweg in unsere Hood."
     ownPhoto: true
-updated: 2026-10-05
+updated: 2026-12-12
 ---
 
 ## Das haben wir erlebt

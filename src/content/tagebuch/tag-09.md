@@ -32,6 +32,7 @@ locations:
   - label: "Brevalo · Georgisches Abendessen im Paragraph"
     coordinates: { lat: 41.95247, lon: 41.76392 }
     googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=41.95247,41.76392"
+    page: "unterkuenfte:paragraph"
 images:
   - src: "images/georgien/tagebuch/tag-09/01-tskaltubo-ampel-mit-herz.webp"
     alt: "Rote Ampel in Herzform mit digitalem Countdown über einer Strasse in Tskaltubo"
@@ -83,7 +84,7 @@ images:
     caption: "An der Promenade sahen wir Ali & Nino genau in dem Moment, in dem die beiden beweglichen Figuren ineinander verschmolzen."
     ownPhoto: true
     edit: "Als WebP komprimiert, auf maximal 1440 Pixel Kantenlänge verkleinert; Metadaten entfernt."
-updated: 2026-10-07
+updated: 2026-12-12
 ---
 
 ## Das haben wir erlebt
@@ -120,7 +121,7 @@ Das Hotel und unser Zimmer waren sehr beeindruckend. Wir gingen noch hinunter zu
 
 ### Abendessen im Brevalo und zwei Tkemali-Saucen
 
-Zum Abendessen gingen wir ins **Brevalo**, das georgische À-la-carte-Restaurant im Hotel. Es gab **Austernpilze mit Estragon**, **Veal Chakapuli** und **Pork Ojakhuri**.
+Zum Abendessen gingen wir ins **Brevalo**, das georgische À-la-carte-Restaurant im [Hotel](/reisen/georgien/hotels/paragraph/). Es gab **Austernpilze mit Estragon**, **Veal Chakapuli** und **Pork Ojakhuri**.
 
 Chakapuli ist ein georgisches Schmorgericht, hier mit Kalbfleisch, das typischerweise mit Estragon, weiteren Kräutern, Weisswein und sauren Pflaumen zubereitet wird. Ojakhuri ist ein herzhaftes Pfannengericht aus gebratenem Schweinefleisch, Kartoffeln und Zwiebeln.
 

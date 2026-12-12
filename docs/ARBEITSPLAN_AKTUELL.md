@@ -408,7 +408,11 @@ Für jeden Reisetag existiert ein eigener, zunächst bewusst offener Tagebuchein
 
 ## 10.2 Kanonische Verknüpfungen der ausgefüllten Tagebucheinträge
 
-**Status:** OFFEN
+**Status:** ERLEDIGT
 **Verantwortlich:** Codex
 
 Die ausgefüllten Tagebucheinträge werden mit den vorhandenen kanonischen Orts-, Sehenswürdigkeits-, Unterkunfts-, Restaurant- und Genussseiten verknüpft. Textlinks und strukturierte Ortsreferenzen müssen dabei dieselben fachlich passenden Ziele verwenden; mobile Navigation, Basispfad, Erreichbarkeit und statische Regressionstests werden gemeinsam kontrolliert.
+
+Abgeschlossen am 12.12.2026: Alle zehn ausgefüllten Einträge (Tag 1–9 und 12) sind mit den fachlich passenden vorhandenen Detailseiten verknüpft. 40 strukturierte Ortsverweise verwenden dieselben Ziele wie die Textlinks; alle 67 Google-Maps-Verweise bleiben erhalten. Dazu gehören auch die MDX-Hintergrundseiten zu Tskaltubo, Batumi und dem Schwarzen Meer. Ein gemeinsamer Resolver prüft Collection, redaktionellen Slug, Reisezugehörigkeit und Basispfad bereits in der Quellenprüfung und beim Build. Regressionstests erfassen sämtliche ausgefüllten Einträge sowie fehlende, ungültige und reiseübergreifende Verweise.
+
+Geprüft: `npm ci`, `npm run check` (keine Fehler), alle 41 Tests, vollständiger Build mit Pagefind und `npm run validate:build`.

@@ -132,18 +132,18 @@ images:
     caption: "Der Salat beim Abendessen: Blattsalat, knusprige Brotstücke und geriebener Käse mit cremigem Dressing. Dazu Tomatenspalten, schwarze Oliven und eine dunkle Sauce. Am Tellerrand sieht man auch einen Teil der Pommes."
     ownPhoto: true
     edit: "Als WebP komprimiert, auf maximal 1440 Pixel Kantenlänge verkleinert; EXIF-Metadaten entfernt."
-updated: 2026-10-05
+updated: 2026-12-12
 ---
 
 ## Das haben wir erlebt
 
 ### Auf dem Weg nach Gori – Wieder Nebel beim Friedensdenkmal
 
-Nach dem winterlichen Start in Stepantsminda ging es Richtung [Gori](/reisen/georgien/orte/gori/). Wir hatten gehofft, das [Gudauri-Friedensdenkmal](/reisen/georgien/sehenswuerdigkeiten/gudauri-kreuzpass/) auf der Rückfahrt dieses Mal ohne Nebel sehen zu können. Aber auch daraus wurde nichts.
+Nach dem winterlichen Start in [Stepantsminda](/reisen/georgien/orte/stepantsminda/) verliessen wir unser [Hotel](/reisen/georgien/hotels/baza-kazbegi/) und fuhren Richtung [Gori](/reisen/georgien/orte/gori/). Wir hatten gehofft, das [Gudauri-Friedensdenkmal](/reisen/georgien/sehenswuerdigkeiten/gudauri-kreuzpass/) auf der Rückfahrt dieses Mal ohne Nebel sehen zu können. Aber auch daraus wurde nichts.
 
 ### Weiter nach Tskaltubo
 
-Nach [Uplisziche](/reisen/georgien/sehenswuerdigkeiten/uplisziche/) und dem [Stalin-Museum](/reisen/georgien/sehenswuerdigkeiten/stalin-museum/) lag noch eine längere Fahrt vor uns. Wir verliessen Gori und machten uns auf den Weg nach Tskaltubo.
+Nach [Uplisziche](/reisen/georgien/sehenswuerdigkeiten/uplisziche/) und dem [Stalin-Museum](/reisen/georgien/sehenswuerdigkeiten/stalin-museum/) lag noch eine längere Fahrt vor uns. Wir verliessen Gori und machten uns auf den Weg nach [Tskaltubo](/reisen/georgien/sehenswuerdigkeiten/tskaltubo/).
 
 ### Gegen 19:00 Uhr – Ankunft in Tskaltubo
 
