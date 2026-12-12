@@ -59,7 +59,7 @@ test('Pages deployment waits for the build', () => {
   assert.match(deploy, /^\s+needs: build$/m);
   assert.doesNotMatch(deploy, /npm (?:ci|run)|upload-pages-artifact|actions\/checkout|actions\/setup-node/);
   assert.match(deploy, /^\s+timeout: 600000$/m);
-  assert.match(workflow, /^\s+cancel-in-progress: true$/m);
+  assert.match(workflow, /^\s+cancel-in-progress: false$/m);
 });
 
 test('Pages steps are named and command phases publish diagnostics', () => {
