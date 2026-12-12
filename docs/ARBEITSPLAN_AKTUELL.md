@@ -413,8 +413,17 @@ Für jeden Reisetag existiert ein eigener, zunächst bewusst offener Tagebuchein
 
 Die ausgefüllten Tagebucheinträge werden mit den vorhandenen kanonischen Orts-, Sehenswürdigkeits-, Unterkunfts-, Restaurant- und Genussseiten verknüpft. Textlinks und strukturierte Ortsreferenzen müssen dabei dieselben fachlich passenden Ziele verwenden; mobile Navigation, Basispfad, Erreichbarkeit und statische Regressionstests werden gemeinsam kontrolliert.
 
-Abgeschlossen am 12.12.2026: Alle zehn ausgefüllten Einträge (Tag 1–9 und 12) sind mit den fachlich passenden vorhandenen Detailseiten verknüpft. 40 strukturierte Ortsverweise verwenden dieselben Ziele wie die Textlinks; alle 67 Google-Maps-Verweise bleiben erhalten. Dazu gehören auch die MDX-Hintergrundseiten zu Tskaltubo, Batumi und dem Schwarzen Meer. Ein gemeinsamer Resolver prüft Collection, redaktionellen Slug, Reisezugehörigkeit und Basispfad bereits in der Quellenprüfung und beim Build. Regressionstests erfassen sämtliche ausgefüllten Einträge sowie fehlende, ungültige und reiseübergreifende Verweise.
+Abgeschlossen am 12.12.2026: Alle zwölf ausgefüllten Einträge (Tag 1–9 und 12–14) sind mit den fachlich passenden vorhandenen Detailseiten verknüpft. 42 strukturierte Ortsverweise verwenden dieselben Ziele wie die Textlinks; alle 73 Google-Maps-Verweise bleiben erhalten. Dazu gehören auch die MDX-Hintergrundseiten zu Tskaltubo, Batumi und dem Schwarzen Meer. Ein gemeinsamer Resolver prüft Collection, redaktionellen Slug, Reisezugehörigkeit und Basispfad bereits in der Quellenprüfung und beim Build. Regressionstests erfassen sämtliche ausgefüllten Einträge sowie fehlende, ungültige und reiseübergreifende Verweise.
 
 Geprüft: `npm ci`, `npm run check` (keine Fehler), alle 43 Tests, vollständiger Build mit Pagefind und `npm run validate:build`.
 
 Bei der Live-Prüfung zeigte sich ein vorhandener Hostingfehler: GitHub leitet auf `reisen.martina-manuel.ch` im Domain-Stamm um, während Astro weiterhin `/reisen/` verwendet. Der Pages-Workflow bereitet das Artefakt nun anhand des von `actions/configure-pages` gelieferten Hosting-Basispfads vor. Auf der eigenen Domain liegen Inhalte, Assets, Pagefind und PWA einmalig unter `/reisen/`; bisherige URLs im Domain-Stamm leiten mit Query und Fragment weiter. Beim GitHub-Projektpfad bleibt die bisherige Artefaktstruktur erhalten. Beide Varianten sind mit Dateisystem-Fixtures getestet; im vollständigen Domain-Artefakt wurden zusätzlich 9934 Link- und Dateiverweise ohne Fehler geprüft.
+
+## 10.3 Tagebuch Tag 13 und 14
+
+**Status:** ERLEDIGT
+**Verantwortlich:** Codex
+
+Am 12.12.2026 aus den ursprünglichen Nutzeraufzeichnungen vom 11.10.2026 ergänzt: Tag 13 mit Frühstück, Gift-Shop, Aquariumfütterung, Check-out, Miniaturpark, Grand Mall, Veranda Acropoli, Plane-Spotting, geänderter Mietwagenrückgabe und Abflug; Tag 14 mit Nachttransit in Istanbul, Frühstücksdöner, Weiterflug nach Zürich und tatsächlicher Bahnheimreise um 10:49 Uhr mit Ankunft Entlebuch um 12:22 Uhr. Beide Einträge verwenden den bestehenden Tagebuchaufbau und geprüfte Orts- beziehungsweise Detailverweise. Die Quellenprüfung für Tagebuchlinks berücksichtigt auch tatsächlich vorhandene statische Seiten wie die Flugübersicht.
+
+Geprüft: Astro/TypeScript ohne Fehler, alle 43 Tests, Build mit Pagefind und interne Links.

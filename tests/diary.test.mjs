@@ -78,6 +78,9 @@ test('new diary links include the deployment base and resolve to existing conten
     assert.ok(internalLinks.length > 0, `${file}: expected canonical links`);
 
     for (const link of internalLinks) {
+      assert.match(link, /^\/reisen\/georgien\/(?:[a-z0-9-]+\/)+$/, `${file}: invalid internal route ${link}`);
+      const staticPage = link.replace(/^\/reisen\//, '').replace(/\/$/, '');
+      if (fs.existsSync(`src/pages/${staticPage}.astro`)) continue;
       assert.match(link, /^\/reisen\/georgien\/(orte|sehenswuerdigkeiten|hotels|restaurants|genuss|wissen|praktisches)\/[a-z0-9-]+\/$/, `${file}: invalid canonical route ${link}`);
       const [, section, slug] = link.match(/^\/reisen\/georgien\/([^/]+)\/([^/]+)\/$/);
       assert.ok(['md', 'mdx'].some((extension) => fs.existsSync(`src/content/${sectionCollections[section]}/${slug}.${extension}`)), `${file}: missing target for ${link}`);
