@@ -38,6 +38,9 @@ test('Pages build caches npm and validates generated links', () => {
   assert.ok(commands.includes('node scripts/run-ci-step.mjs "Pagefind" npm run index:search'));
   assert.ok(commands.includes('node scripts/run-ci-step.mjs "Build-Validierung" npm run validate:build'));
   assert.match(build, /uses: actions\/upload-pages-artifact@v5/);
+  assert.match(build, /PAGES_BASE_PATH: \$\{\{ steps\.pages\.outputs\.base_path \}\}/);
+  assert.match(build, /node scripts\/prepare-pages\.mjs/);
+  assert.match(build, /with: \{path: pages-output\}/);
   assert.equal(packageJson.scripts['validate:source'], 'node scripts/validate-source.mjs');
   assert.equal(packageJson.scripts['validate:build'], 'node scripts/validate-build.mjs');
   assert.match(packageJson.scripts.test, /^npm run validate:source && node --test/);

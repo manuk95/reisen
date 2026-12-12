@@ -1,5 +1,6 @@
 node_modules/
 dist/
+pages-output/
 .astro/
 test-results/
 .DS_Store
